@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heartopia｜星穹鐵道 攻略戰專區</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>
+tailwind.config = {
+  theme:{
+    extend:{
+      colors:{
+        hsr:{
+          starpurple:'#9368FF',
+          starblue:'#40B4FF',
+          starpink:'#FFA8E0',
+          starglow:'#F8F0FF',
+          darkspace:'#0B0622'
+        }
+      }
+    }
+  }
+</script>
+<style type="text/tailwindcss">
+@layer utilities{
+  .star-glow{
+    text-shadow: 0 0 6px #9368FF,0 0 14px #40B4FF;
+  }
+  .border-stellar{
+    border: 1px solid rgba(147,104,255,0.4);
+    box-shadow: 0 0 10px rgba(64,180,255,0.25);
+  }
+  .glass-card{
+    background: linear-gradient(135deg, rgba(35,20,70,0.65),rgba(22,12,48,0.55));
+    backdrop-filter: blur(12px);
+  }
+  .float-stellar{
+    transition: all 0.4s ease;
+  }
+  .float-stellar:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px rgba(147,104,255,0.35),0 0 40px rgba(64,180,255,0.18);
+  }
+  .btn-active{
+    background: linear-gradient(90deg,#9368FF,#40B4FF);
+    color:white;
+  }
+}
+body{
+  background: radial-gradient(ellipse at top, #201048 0%, #0B0622 65%, #050212 100%);
+  background-attachment: fixed;
+}
+/* 簡單星塵動畫 */
+.star-particle{
+  position:fixed;
+  width:2px;
+  height:2px;
+  background:#fff;
+  border-radius:50%;
+  opacity:0.7;
+  animation: twinkle 3s infinite alternate;
+}
+@keyframes twinkle{
+  0%{opacity:0.2;}
+  100%{opacity:0.9;}
+}
+</style>
+</head>
+<body class="text-starglow">
+<!-- 隨機星光粒子 -->
+<div class="star-particle" style="top:15%;left:12%;"></div>
+<div class="star-particle" style="top:35%;left:88%;animation-delay:0.7s"></div>
+<div class="star-particle" style="top:62%;left:7%;animation-delay:1.2s"></div>
+<div class="star-particle" style="top:81%;left:66%;animation-delay:1.8s"></div>
+
+<!-- 頂部導航 -->
+<header class="sticky top-0 z-50 glass-card border-stellar border-b-0">
+  <div class="container mx-auto px-5 py-4 flex justify-between items-center">
+    <a href="#" class="flex items-center gap-3">
+      <i class="fa-solid fa-meteor text-hsr-starpurple text-3xl star-glow"></i>
+      <h1 class="text-2xl font-bold bg-gradient-to-r from-hsr-starpurple via-hsr-starblue to-hsr-starpink bg-clip-text text-transparent">Heartopia</h1>
+    </a>
+
+    <nav class="hidden md:flex gap-7 text-sm">
+      <a href="#" class="px-2 py-1 border-b-2 border-hsr-starblue text-white star-glow">首頁</a>
+      <a href="#" class="text-gray-200 hover:text-hsr-starpurple transition">混沌回憶</a>
+      <a href="#" class="text-gray-200 hover:text-hsr-starpurple transition">虛構敘事</a>
+      <a href="#" class="text-gray-200 hover:text-hsr-starpurple transition">BOSS攻堅</a>
+      <a href="#" class="text-gray-200 hover:text-hsr-starpurple transition">四星低配</a>
+      <a href="#" class="text-gray-200 hover:text-hsr-starpurple transition">實用工具</a>
+    </nav>
+
+    <button id="menuBtn" class="md:hidden text-2xl text-hsr-starglow">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden glass-card border-t border-stellar">
+    <div class="container px-5 py-4 flex flex-col gap-4 text-sm">
+      <a href="#" class="text-hsr-starpurple">首頁</a>
+      <a href="#" class="text-gray-200">混沌回憶</a>
+      <a href="#" class="text-gray-200">虛構敘事</a>
+      <a href="#" class="text-gray-200">BOSS攻堅</a>
+      <a href="#" class="text-gray-200">四星低配</a>
+      <a href="#" class="text-gray-200">實用工具</a>
+    </div>
+  </div>
+</header>
+
+<!-- Banner星際主視覺 -->
+<section class="py-16 md:py-24 text-center">
+  <div class="container mx-auto px-5">
+    <h2 class="text-[clamp(2rem,5vw,3.2rem)] font-bold mb-4 star-glow">
+      崩壞：星穹鐵道｜攻略戰專區
+    </h2>
+    <p class="text-gray-300 max-w-2xl mx-auto text-base">
+      星際高難副本滿星攻堅｜平民低配陣容｜速度軸拆解｜BOSS機制對策｜下位角色替換
+    </p>
+    <div class="flex justify-center flex-wrap gap-3 mt-8">
+      <span class="px-3 py-1 rounded-full border-stellar text-xs text-hsr-starblue">最新版本適配</span>
+      <span class="px-3 py-1 rounded-full border-stellar text-xs text-hsr-starpink">零氪滿星打法</span>
+      <span class="px-3 py-1 rounded-full border-stellar text-xs text-hsr-starglow">行動軸教學</span>
+    </div>
+  </div>
+</section>
+
+<!-- 雙層篩選面板 -->
+<section class="container mx-auto px-5 mb-12">
+  <div class="glass-card rounded-2xl p-6 border-stellar">
+    <p class="text-sm text-gray-400 mb-5"><i class="fa-solid fa-wand-sparkles mr-2 text-hsr-starblue"></i>攻略精準篩選</p>
+    <div class="flex flex-wrap gap-3 mb-5">
+      <button data-type="all" class="type-btn px-4 py-1.5 rounded-full text-sm btn-active">全部副本</button>
+      <button data-type="chaos" class="type-btn px-4 py-1.5 rounded-full text-sm border-stellar text-gray-200">混沌回憶</button>
+      <button data-type="fiction" class="type-btn px-4 py-1.5 rounded-full text-sm border-stellar text-gray-200">虛構敘事</button>
+      <button data-type="boss" class="type-btn px-4 py-1.5 rounded-full text-sm border-stellar text-gray-200">BOSS攻堅</button>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <button data-level="all" class="level-btn px-4 py-1.5 rounded-full text-sm btn-active">全部練度</button>
+      <button data-level="free" class="level-btn px-4 py-1.5 rounded-full text-sm border-stellar text-gray-200">零氪平民</button>
+      <button data-level="mid" class="level-btn px-4 py-1.5 rounded-full text-sm border-stellar text-gray-200">月卡中配</button>
+      <button data-level="whale" class="level-btn px-4 py-1.5 rounded-full text-sm border-stellar text-gray-200">滿命高配</button>
+    </div>
+  </div>
+</section>
+
+<!-- 攻略卡片列表（星穹磨砂面板） -->
+<main class="container mx-auto px-5 pb-24">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="guideContainer">
+
+    <!-- 卡片1 混沌回憶 零氪平民 -->
+    <div class="guide-item glass-card rounded-2xl p-6 border-stellar float-stellar" data-type="chaos" data-level="free">
+      <div class="flex justify-between items-start mb-4">
+        <h3 class="text-lg font-semibold star-glow">混沌回憶｜上下半滿星平民隊</h3>
+        <span class="px-2 py-0.5 rounded border border-green-400/50 text-green-300 text-xs">零氪平民</span>
+      </div>
+      <div class="text-sm text-gray-300 space-y-2 mb-4">
+        <p><strong>適用版本：</strong>現行正式版本</p>
+        <p><strong>隊伍類型：</strong>單核爆發隊</p>
+        <p><strong>門檻：</strong>0命無專武，全四星可替換</p>
+      </div>
+      <div class="bg-black/30 rounded-xl p-4 mb-4 border border-white/10">
+        <p class="text-white"><strong>核心陣容：</strong>飲月 + 停雲 + 羅剎 + 佩拉</p>
+        <p class="text-xs text-gray-400 mt-2"><strong>下位替代：</strong>飲月→丹恆，佩拉→桑博，羅剎→三月七</p>
+      </div>
+
+      <div class="guide-content hidden border-t border-purple-400/30 pt-4 mt-4 text-sm text-gray-300">
+        <p>【遺器與速度線】<br>停雲134速以上，佩拉130速，嚴格控制出手順序避免亂軸。</p>
+        <p class="mt-3">【回合操作流程】<br>優先打碎敵人韌性，大招集中在破韌後開啟，嚴格管理技能點。</p>
+        <p class="mt-3">【翻車問題】<br>不要盲目輸出，忽視敵人大招傷害導致滅團。</p>
+      </div>
+
+      <button class="toggle-btn w-full py-2.5 rounded-xl border-stellar text-hsr-starpurple mt-2 flex justify-center items-center gap-2">
+        <span>展開完整攻堅攻略</span>
+        <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+      </button>
+    </div>
+
+    <!-- 卡片2 虛構敘事 月卡中配 -->
+    <div class="guide-item glass-card rounded-2xl p-6 border-stellar float-stellar" data-type="fiction" data-level="mid">
+      <div class="flex justify-between items-start mb-4">
+        <h3 class="text-lg font-semibold star-glow">虛構敘事｜群傷衝分穩定隊</h3>
+        <span class="px-2 py-0.5 rounded border border-blue-400/50 text-blue-300 text-xs">月卡中配</span>
+      </div>
+      <div class="text-sm text-gray-300 space-y-2 mb-4">
+        <p><strong>適用版本：</strong>現行正式版本</p>
+        <p><strong>隊伍類型：</strong>群傷神君隊</p>
+        <p><strong>門檻：</strong>1命主C，四星輔助滿練度</p>
+      </div>
+      <div class="bg-black/30 rounded-xl p-4 mb-4 border border-white/10">
+        <p class="text-white"><strong>核心陣容：</strong>景元 + 布洛妮婭 + 銀狼 + 傑帕德</p>
+        <p class="text-xs text-gray-400 mt-2"><strong>下位替代：</strong>傑帕德→火主，銀狼→減防四星角色</p>
+      </div>
+
+      <div class="guide-content hidden border-t border-purple-400/30 pt-4 mt-4 text-sm text-gray-300">
+        <p>【打法思路】<br>依靠神君多次觸發清理海量雜兵，銀狼持續掛弱點壓制精英怪。</p>
+        <p class="mt-3">【操作細則】<br>布洛妮婭不斷拉條景元，保留技能點應對突發傷害。</p>
+      </div>
+
+      <button class="toggle-btn w-full py-2.5 rounded-xl border-stellar text-hsr-starpurple mt-2 flex justify-center items-center gap-2">
+        <span>展開完整攻堅攻略</span>
+        <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+      </button>
+    </div>
+
+    <!-- 卡片3 BOSS攻堅 滿命高配 -->
+    <div class="guide-item glass-card rounded-2xl p-6 border-stellar float-stellar" data-type="boss" data-level="whale">
+      <div class="flex justify-between items-start mb-4">
+        <h3 class="text-lg font-semibold star-glow">歷戰餘響｜BOSS單核速殺隊</h3>
+        <span class="px-2 py-0.5 rounded border border-orange-400/50 text-orange-300 text-xs">滿命高配</span>
+      </div>
+      <div class="text-sm text-gray-300 space-y-2 mb-4">
+        <p><strong>適用版本：</strong>現行正式版本</p>
+        <p><strong>隊伍類型：</strong>持續流血爆發隊</p>
+        <p><strong>門檻：</strong>2命主C + 專武</p>
+      </div>
+      <div class="bg-black/30 rounded-xl p-4 mb-4 border border-white/10">
+        <p class="text-white"><strong>核心陣容：</strong>刃 + 花火 + 玲可 + 砂金</p>
+        <p class="text-xs text-gray-400 mt-2"><strong>戰術：</strong>壓低血線換取最大化輸出</p>
+      </div>
+
+      <div class="guide-content hidden border-t border-purple-400/30 pt-4 mt-4 text-sm text-gray-300">
+        <p>【機制應對】<br>維持半血常態輸出，玲可卡時機抬血，避免被BOSS一擊擊倒。</p>
+        <p class="mt-3">【常見失誤】<br>過度壓血，在BOSS大招階段沒有護盾與治療兜底。</p>
+      </div>
+
+      <button class="toggle-btn w-full py-2.5 rounded-xl border-stellar text-hsr-starpurple mt-2 flex justify-center items-center gap-2">
+        <span>展開完整攻堅攻略</span>
+        <i class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+      </button>
+    </div>
+
+  </div>
+</main>
+
+<footer class="text-center py-10 text-gray-500 text-sm border-t border-purple-500/20 glass-card">
+  Heartopia 星穹鐵道攻略戰｜玩家高難攻堅交流站
+</footer>
+
+<script>
+//手機導航切換
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.onclick = ()=> mobileMenu.classList.toggle('hidden');
+
+//展開收合
+document.querySelectorAll('.toggle-btn').forEach(btn=>{
+  btn.onclick = function(){
+    const content = this.parentElement.querySelector('.guide-content');
+    const icon = this.querySelector('i');
+    content.classList.toggle('hidden');
+    icon.classList.toggle('rotate-180');
+  }
+})
+
+//雙條件聯合篩選
+let selectType = 'all';
+let selectLevel = 'all';
+const allCards = document.querySelectorAll('.guide-item');
+
+document.querySelectorAll('.type-btn').forEach(btn=>{
+  btn.onclick = ()=>{
+    document.querySelectorAll('.type-btn').forEach(b=>{
+      b.classList.remove('btn-active');
+      b.classList.add('border-stellar','text-gray-200');
+    })
+    btn.classList.add('btn-active');
+    btn.classList.remove('border-stellar','text-gray-200');
+    selectType = btn.dataset.type;
+    filterCard();
+  }
+})
+
+document.querySelectorAll('.level-btn').forEach(btn=>{
+  btn.onclick = ()=>{
+    document.querySelectorAll('.level-btn').forEach(b=>{
+      b.classList.remove('btn-active');
+      b.classList.add('border-stellar','text-gray-200');
+    })
+    btn.classList.add('btn-active');
+    btn.classList.remove('border-stellar','text-gray-200');
+    selectLevel = btn.dataset.level;
+    filterCard();
+  }
+})
+
+function filterCard(){
+  allCards.forEach(card=>{
+    const t = card.dataset.type;
+    const l = card.dataset.level;
+    let okType = (selectType==='all' || t===selectType);
+    let okLevel = (selectLevel==='all' || l===selectLevel);
+    if(okType && okLevel){
+      card.classList.remove('hidden');
+    }else{
+      card.classList.add('hidden');
+    }
+  })
+}
+</script>
+
+</body>
+</html>
